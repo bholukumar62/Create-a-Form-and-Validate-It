@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application / Contact Form</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+    }
+
+    .success {
+      color: green;
+      font-size: 14px;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Job Application Form</h2>
+    <form id="jobForm">
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <div id="nameError" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <div id="emailError" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" placeholder="Enter your phone number">
+        <div id="phoneError" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message:</label>
+        <textarea id="message" placeholder="Enter your message"></textarea>
+        <div id="messageError" class="error"></div>
+      </div>
+
+      <button type="submit">Submit</button>
+      <div id="formSuccess" class="success"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("jobForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let message = document.getElementById("message").value.trim();
+
+      
+      let nameError = document.getElementById("nameError");
+      let emailError = document.getElementById("emailError");
+      let phoneError = document.getElementById("phoneError");
+      let messageError = document.getElementById("messageError");
+      let formSuccess = document.getElementById("formSuccess");
+
+      
+      nameError.textContent = "";
+      emailError.textContent = "";
+      phoneError.textContent = "";
+      messageError.textContent = "";
+      formSuccess.textContent = "";
+
+      let isValid = true;
+
+      
+      if (name === "") {
+        nameError.textContent = "Name is required.";
+        isValid = false;
+      }
+
+      
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === "") {
+        emailError.textContent = "Email is required.";
+        isValid = false;
+      } else if (!email.match(emailPattern)) {
+        emailError.textContent = "Enter a valid email.";
+        isValid = false;
+      }
+
+      
+      let phonePattern = /^[0-9]{10}$/;
+      if (phone === "") {
+        phoneError.textContent = "Phone number is required.";
+        isValid = false;
+      } else if (!phone.match(phonePattern)) {
+        phoneError.textContent = "Enter a valid 10-digit phone number.";
+        isValid = false;
+      }
+
+      
+      if (message === "") {
+        messageError.textContent = "Message cannot be empty.";
+        isValid = false;
+      }
+
+      
+      if (isValid) {
+        formSuccess.textContent = "Form submitted successfully!";
+        document.getElementById("jobForm").reset();
+      }
+    });
+  </script>
+
+</body>
+</html>
